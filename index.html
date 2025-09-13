@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery.js"></script>
+</head>
+<body>
+    <input type="text" id="name">
+    <input type="text" id="gender">
+    <input type="text" id="dob">
+    <input type="text" id="address">
+    <button id="btn">ADD</button>
+    <table border="1">
+     <tr>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Date</th>
+        <th>Address</th>
+        <th>Action</th>
+     </tr>
+     <tbody id="body">
+        <!-- <tr>
+            <td>vitu</td>
+            <td>male</td>
+            <td>33</td>
+            <td>kampot</td>
+            <td>
+
+                <button id="edit">Edit</button>
+                <button id="delete">Delete</button>
+            </td>
+        </tr> -->
+     </tbody>
+
+    </table>
+</body>
+<script>
+    
+    $(document).ready(function(){
+     let name=$("#name");
+     let gender=$("#gender");
+     let dob=$("#dob");
+     let address=$("#address");
+
+        // let name=$("")
+        $("#btn").click(function(){
+            let data="";
+        data+= 
+
+        `
+         <tr>
+            <td>${name.val()}</td>
+            <td>${gender.val()}</td>
+            <td>${dob.val()}</td>
+            <td>${address.val()}</td>
+            <td>
+
+                <button id="edit">Edit</button>
+                <button id="delete">Delete</button>
+            </td>
+        </tr>
+        `
+        $("#body").append(data);
+         name.val("");
+         gender.val("");
+         dob.val("");
+         address.val("");
+         name.focus();
+        })
+        $(document).on("click","#delete",function(){
+            let row=confirm("are you sure to edit this row?");
+            if(row){
+                $(this).closest("tr").remove();
+            }
+        })
+        $(document).on("click","#edit",function(){
+           let editRow=$(this).closest("tr");
+           let editName=editRow.find("td:eq(0)").text();
+           let editGender=editRow.find("td:eq(1)").text();
+           let editDob=editRow.find("td:eq(2)").text();
+           let editAddress=editRow.find("td:eq(3)").text();
+          
+            name.val(editName);
+            gender.val(editGender);
+            dob.val(editDob);
+            address.val(editAddress);
+            editRow.remove();
+        })
+
+    })
+</script>
+</html>
